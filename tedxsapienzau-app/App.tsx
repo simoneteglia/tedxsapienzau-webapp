@@ -177,8 +177,9 @@ type AppView = "tabs" | "talkDetail";
 // The webapp fetches consumer tokens and session IDs from the backend proxy.
 // No API_KEY is needed client-side.
 const BACKEND_BASE_URL = "https://tedxsapienzau-hf-live.onrender.com";
-const API_BASE_URL = "https://tedxapi.hyper-foundry.com";
-const LIVE_CAPTION_INTERVAL_MS = 3000; // Buffer captions for 3 seconds before displaying
+const LIVE_CAPTION_INTERVAL_MS = 3000; // v1: buffer captions for 3 seconds before displaying
+const LIVE_SESSION_POLL_MS = 5000; // How often to check whether the active session changed
+const STREAM_LINE_MAX_CHARS = 200; // v2: start a new caption line after this many characters
 // ──────────────────────────────────────────────────────────────────────────────
 const LYRICS_SLOT_HEIGHT = 150;
 const brand = {
@@ -866,8 +867,21 @@ export default function App() {
       });
     };
 
-    const stopConsumer = startLiveConsumer((incomingText) => {
-      animateToCaption(incomingText);
+    const stopConsumer = startLiveConsumer({
+      onCaption: animateToCaption,
+      // v2: the current line grows word by word; a new line pushes it into history
+      onStreamText: (text, isNewLine) => {
+        setLiveCaptions((prev) =>
+          isNewLine
+            ? {
+                previous: prev.current,
+                current: text,
+                incoming: null,
+                history: [...prev.history, prev.current],
+              }
+            : { ...prev, current: text },
+        );
+      },
     });
     return stopConsumer;
   }, [transitionAnim, colorAnim]);
@@ -984,153 +998,189 @@ const tabColorPairs: Record<TabKey, { bg: string; active: string }> = {
   Live: { bg: brand.peach, active: brand.purple },
 };
 
+type LiveSession = {
+  mode: "v1" | "v2";
+  session_id: string | null;
+  events_ws_url: string | null;
+};
+
+type LiveConsumerHandlers = {
+  /** v1: a complete block of translated text */
+  onCaption: (text: string) => void;
+  /** v2: the current caption line so far; isNewLine starts a fresh line */
+  onStreamText: (text: string, isNewLine: boolean) => void;
+};
+
 /**
- * Fetches a consumer token and session ID from the backend proxy, then opens
- * the events WebSocket and forwards translated text to the onText callback.
+ * Polls the backend proxy for the active live session and keeps an events
+ * WebSocket open to it, switching automatically when the audio portal changes
+ * mode (v1 segments / v2 streaming) or language.
  *
- * Text is buffered for LIVE_CAPTION_INTERVAL_MS (3 s) before being flushed
+ * v1: text is buffered for LIVE_CAPTION_INTERVAL_MS (3 s) before being flushed
  * to the UI, matching the serverTest.js behaviour.
+ * v2: translation deltas are forwarded as they arrive.
  *
  * The returned function tears down the connection (safe to call multiple times).
  */
-function startLiveConsumer(onText: (text: string) => void): () => void {
+function startLiveConsumer(handlers: LiveConsumerHandlers): () => void {
   let socket: WebSocket | null = null;
   let stopped = false;
-  let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  let pollTimer: ReturnType<typeof setTimeout> | null = null;
   let flushTimer: ReturnType<typeof setInterval> | null = null;
-  let sessionCheckTimer: ReturnType<typeof setInterval> | null = null; // 👈 Nuova variabile
-  let textBuffer = "";
+  let currentKey: string | null = null; // "<mode>:<session_id>" we are connected to
 
-  async function connect() {
-    if (stopped) return;
-
-    // ── 1. Obtain consumer token + session ID from the backend ───────────────
-    let consumerToken: string;
-    let sessionId: string;
-    try {
-      const tokenRes = await fetch(`${BACKEND_BASE_URL}/consumer-token`);
-      if (!tokenRes.ok)
-        throw new Error(`consumer-token HTTP ${tokenRes.status}`);
-      const tokenData = await tokenRes.json();
-      consumerToken = tokenData.consumer_token;
-
-      const sessionRes = await fetch(`${BACKEND_BASE_URL}/session-id`);
-      if (!sessionRes.ok)
-        throw new Error(`session-id HTTP ${sessionRes.status}`);
-      const sessionData = await sessionRes.json();
-      sessionId = sessionData.session_id;
-
-      if (!consumerToken || !sessionId) {
-        throw new Error("Missing consumerToken or sessionId from backend");
-      }
-      console.log(`[LiveWS] Token ottenuto per la sessione: ${sessionId}`);
-    } catch (err) {
-      console.error("[LiveWS] Errore nel recupero del token dal backend:", err);
-      if (!stopped) {
-        reconnectTimer = setTimeout(connect, 8000);
-      }
-      return;
+  function closeSocket() {
+    if (flushTimer !== null) {
+      clearInterval(flushTimer);
+      flushTimer = null;
     }
+    if (socket) {
+      const old = socket;
+      socket = null;
+      old.onclose = null;
+      old.close();
+    }
+  }
 
+  // ── 1. Ask the backend which session is live, reconnect if it changed ─────
+  async function poll() {
     if (stopped) return;
+    try {
+      const res = await fetch(`${BACKEND_BASE_URL}/live-session`);
+      if (!res.ok) throw new Error(`live-session HTTP ${res.status}`);
+      const session = (await res.json()) as LiveSession;
+      const key = `${session.mode}:${session.session_id}`;
 
-    // ── 2. Open the events WebSocket ─────────────────────────────────────────
-    const wsBaseUrl = API_BASE_URL.replace(/^http/, "ws");
-    const wsUrl = `${wsBaseUrl}/v1/live-sessions/${sessionId}/events?token=${encodeURIComponent(consumerToken)}`;
-    socket = new WebSocket(wsUrl);
-
-    sessionCheckTimer = setInterval(async () => {
-      try {
-        const checkRes = await fetch(`${BACKEND_BASE_URL}/session-id`);
-        if (checkRes.ok) {
-          const checkData = await checkRes.json();
-          // Se l'ID remoto è diverso da quello a cui siamo connessi...
-          if (checkData.session_id && checkData.session_id !== sessionId) {
-            console.log("🔄 La regia ha cambiato lingua! Riconnessione in corso...");
-            clearInterval(sessionCheckTimer!);
-            if (socket) socket.close(); // 👈 Forzare la chiusura fa ripartire connect() automaticamente!
-          }
+      if (!stopped && key !== currentKey) {
+        closeSocket();
+        currentKey = key;
+        if (session.events_ws_url) {
+          console.log(`[LiveWS] Sessione attiva (${session.mode}): ${session.session_id}`);
+          connect(session);
+        } else {
+          console.log(`[LiveWS] Nessuna sessione ${session.mode} attiva, in attesa…`);
         }
-      } catch (err) {
-        // Ignora errori di rete temporanei
       }
-    }, 5000);
-    // 🟢 FINE BLOCCO
+    } catch (err) {
+      console.error("[LiveWS] Errore nel recupero della sessione dal backend:", err);
+    }
+    if (!stopped) {
+      pollTimer = setTimeout(poll, LIVE_SESSION_POLL_MS);
+    }
+  }
 
-    socket.onopen = () => {
+  // ── 2. Open the events WebSocket ─────────────────────────────────────────
+  function connect(session: LiveSession) {
+    const ws = new WebSocket(session.events_ws_url!);
+    socket = ws;
+    const onMessage = session.mode === "v2" ? createV2Handler() : createV1Handler();
+
+    ws.onopen = () => {
       console.log("[LiveWS] Connesso allo stream di traduzioni.");
-
-      // Flush the text buffer to the UI every LIVE_CAPTION_INTERVAL_MS
-      flushTimer = setInterval(() => {
-        const trimmed = textBuffer.trim();
-        if (trimmed.length > 0) {
-          console.log(`[LiveWS] Flush buffer → "${trimmed}"`);
-          onText(trimmed);
-          textBuffer = "";
-        }
-      }, LIVE_CAPTION_INTERVAL_MS);
     };
 
-    socket.onmessage = (event) => {
+    ws.onmessage = (event) => {
       try {
         const raw =
           typeof event.data === "string" ? event.data : String(event.data);
-        const msg = JSON.parse(raw) as {
-          event?: string;
-          status?: string;
-          translated_text?: string;
-          source_text?: string;
-        };
-
-        // Only handle translation_final events — skip ping/pong and everything else
-        if (msg.event !== "translation_final") return;
-
-        const status = msg.status ?? "ok";
-
-        if (status === "translation_error") return; // skip errors silently
-
-        // 'ok': use translated_text
-        // 'source_already_target': the spoken language matches target → use source_text
-        const text =
-          status === "source_already_target"
-            ? (msg.source_text ?? "")
-            : (msg.translated_text ?? "");
-
-        if (text) {
-          textBuffer += text + " ";
-        }
+        onMessage(JSON.parse(raw));
       } catch (parseErr) {
         console.warn("[LiveWS] Errore nel parsing del messaggio:", parseErr);
       }
     };
 
-    socket.onerror = (errorEvent) => {
+    ws.onerror = (errorEvent) => {
       console.error("[LiveWS] Errore WebSocket:", errorEvent);
     };
 
-    socket.onclose = (closeEvent) => {
-      console.log(`[LiveWS] Connessione chiusa (code ${closeEvent.code}). Riconnessione in 5s…`);
-      socket = null;
-      if (flushTimer !== null) clearInterval(flushTimer);
-      if (sessionCheckTimer !== null) clearInterval(sessionCheckTimer); // 👈 Puliamo il radar
+    ws.onclose = (closeEvent) => {
+      console.log(
+        `[LiveWS] Connessione chiusa (code ${closeEvent.code}). Riconnessione al prossimo controllo…`,
+      );
+      closeSocket();
+      currentKey = null; // the next poll reconnects
+    };
+  }
 
-      if (!stopped) {
-        reconnectTimer = setTimeout(connect, 5000);
+  // v1 · segments: only translation_final events, flushed every 3 s
+  function createV1Handler() {
+    let textBuffer = "";
+    flushTimer = setInterval(() => {
+      const trimmed = textBuffer.trim();
+      if (trimmed.length > 0) {
+        console.log(`[LiveWS] Flush buffer → "${trimmed}"`);
+        handlers.onCaption(trimmed);
+        textBuffer = "";
+      }
+    }, LIVE_CAPTION_INTERVAL_MS);
+
+    return (msg: {
+      event?: string;
+      status?: string;
+      translated_text?: string;
+      source_text?: string;
+    }) => {
+      // Only handle translation_final events — skip ping/pong and everything else
+      if (msg.event !== "translation_final") return;
+
+      const status = msg.status ?? "ok";
+
+      if (status === "translation_error") return; // skip errors silently
+
+      // 'ok': use translated_text
+      // 'source_already_target': the spoken language matches target → use source_text
+      const text =
+        status === "source_already_target"
+          ? (msg.source_text ?? "")
+          : (msg.translated_text ?? "");
+
+      if (text) {
+        textBuffer += text + " ";
       }
     };
   }
 
-  connect();
+  // v2 · streaming: append translation deltas (spaces included) to the current
+  // line, starting a new one after a sentence ends or the line gets too long
+  function createV2Handler() {
+    let line = "";
+    let startNewLine = true;
+
+    return (msg: { event?: string; delta?: string }) => {
+      if (msg.event !== "translation_delta" || !msg.delta) return;
+      const delta = msg.delta;
+
+      // Only break long lines between words (deltas can be word fragments)
+      if (line.length >= STREAM_LINE_MAX_CHARS && /^\s/.test(delta)) {
+        startNewLine = true;
+      }
+
+      const isNewLine = startNewLine;
+      line = isNewLine ? delta.trimStart() : line + delta;
+      startNewLine = false;
+      if (!line) {
+        startNewLine = isNewLine;
+        return;
+      }
+
+      handlers.onStreamText(line, isNewLine);
+
+      if (/[.!?…]["»”)]?$/.test(line.trimEnd())) {
+        startNewLine = true;
+      }
+    };
+  }
+
+  // Kick off the first check
+  poll();
 
   // Return a teardown function
   return () => {
     stopped = true;
-    if (reconnectTimer !== null) clearTimeout(reconnectTimer);
-    if (flushTimer !== null) clearInterval(flushTimer);
-    if (sessionCheckTimer !== null) clearInterval(sessionCheckTimer); // 👈 Puliamo il radar
-    if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
-      socket.close();
+    if (pollTimer !== null) {
+      clearTimeout(pollTimer);
     }
+    closeSocket();
   };
 }
 
