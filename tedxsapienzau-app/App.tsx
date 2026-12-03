@@ -31,76 +31,79 @@ type Talk = {
   time: string;
   speakerBio: string;
 };
-
+//guest liat updated for 2026
 const talks: Talk[] = [
   {
     id: "1",
-    title: "Aurora Ruffino",
-    speaker: "Attrice, scrittrice e ricercatrice filosofica ",
-    time: "Artist",
+    title: "Simone Spedaliere",
+    speaker: "Studente di Scienze Naturali, Sapienza Università di Roma",
+    time: "Speaker",
     speakerBio:
-      "Aurora Ruffino debutta con La solitudine dei numeri primi di Saverio Costanzo. Diplomata al Centro Sperimentale di Cinematografia, recita in Bianca come il latte, rossa come il sangue ed in Braccialetti Rossi. È la sirena di Ninyo di Gabriele Mainetti e protagonista di Noi. Esordisce nel 2024 con il primo romanzo Volevo salvare i colori. Sarà Santa Lucia nella prossima produzione di Martin Scorsese. ",
+      "Studia Scienze Naturali alla Sapienza. Coltiva la passione per la divulgazione scientifica. Il suo intervento dal titolo “Il diamante come specchio della vita umana” racconta un paradosso: anche ciò che sembra immutabile nella realtà invecchia e si trasforma.",
   },
   {
     id: "2",
-    title: "Giuliana Mazzoni",
-    speaker:
-      "Professore Ordinario di Psicologia in quiescenza, Sapienza Università di Roma",
+    title: "Greta De Min",
+    speaker: "Scienze Ambientali, fondatrice di Terralia APS",
     time: "Speaker",
     speakerBio:
-      "Giuliana Mazzoni è nota a livello internazionale per i suoi lavori sulla memoria umana (e in particolare la memoria di avvenimenti personali). Il suo lavoro sulla relazione tra memoria e testimonianza, le potenziali fallacie e le corrette metodologie di ascolto, ha avuto un’importante influenza sul mondo del diritto, soprattutto nei paesi di lingua spagnola e in Italia. ",
+      "Ha studiato Scienze Ambientali e ha svolto attività di ricerca e monitoraggio ambientale. Tornata ad Aprilia dopo un periodo in Danimarca fonda Terralia APS, che organizza attività per bambini e famiglie al Parco dei Conigli. Il suo intervento: una comunità nasce dal prendersi cura degli stessi luoghi.",
   },
   {
     id: "3",
-    title: "Lorenzo Zazzeri",
-    speaker: "Atleta professionista",
+    title: "Matteo Salvino",
+    speaker: "Dottorando in Cyber Security, Sapienza Università di Roma",
     time: "Speaker",
     speakerBio:
-      "Lorenzo Zazzeri, nato a Firenze (1994), è l'attuale Capitano della Nazionale Italiana di Nuoto. Oltre agli straordinari successi sportivi, ha conseguito con lode la laurea in Scienze Motorie, Sport e Salute e il premio da parte del CONI come 'Atleta Eccellente/Eccellente Studente' nel 2023. È attualmente iscritto al terzo anno di Belle Arti all'indirizzo 'Arti Visive' e conduce il Podcast Sportiva-Mente. ",
+      "Dottorando in Cyber Security alla Sapienza. Si occupa di crittografia teorica e studia i modelli che proteggono l’anonimato nei sistemi informatici. Nel suo intervento spiega perché cifrare i messaggi non basta. Vuole sensibilizzare le persone sulla sicurezza digitale, che, a suo avviso, così come la percepiamo è un’illusione.",
   },
   {
     id: "4",
-    title: "Alessandra Amato & Claudio Cocino",
-    speaker:
-      "Étoile e Primo Ballerino del corpo di ballo del Teatro dell’Opera di Roma ",
-    time: "Artist",
+    title: "Sara Kalantari",
+    speaker: "Architettura e progettazione urbana",
+    time: "Speaker",
     speakerBio:
-      "Alessandra Amato è Étoile del Teatro dell’Opera di Roma dal 2016, nominata in seguito ad uno spettacolo de Il lago dei cigni. Consolida negli anni la sua partnership con Claudio Cocino, Primo Ballerino del Teatro dell’Opera di Roma dal 2017, nominato in seguito al balletto La bella addormentata. Nelle loro carriere interpretano i ruoli principali nei più importanti balletti del repertorio classico e del repertorio dei maggiori coreografi del ‘900 e contemporanei. ",
+      "Si interessa di architettura e progettazione urbana. Un periodo a Barcellona l’ha portata a domandarsi perché in alcune città gli alberi e gli spazi pubblici non vengono considerati un’infrastruttura importante quanto strade e palazzi.",
   },
   {
     id: "5",
-    title: "Cristina Simone",
-    speaker:
-      "Professore Ordinario di Economia e Gestione delle Imprese, Sapienza Università di Roma",
+    title: "Filippo Massi Benedetti",
+    speaker: "Studente di Fisica, Sapienza Università di Roma",
     time: "Speaker",
     speakerBio:
-      "Cristina Simone è un professore ordinario di Economia e Gestione delle Imprese alla Sapienza, dove coordina il PhD in Management, Banking e Commodity Science. Supervisiona il progetto Horizon MSCA-GeoPlaReg. Si occupa di management strategico, sistemi complessi, capitalismo digitale e rapporti impresa-territorio. È stata Visiting Professor all’ITBA in Argentina. ",
+      "Studia Fisica alla Sapienza ed è parte della Scuola Superiore di Studi Avanzati. Si occupa di teoria dell’informazione quantistica, il suo intervento “La libertà della contraddizione” parte da una realizzazione: si impara qualcosa proprio quando il mondo smentisce ciò che prendevamo per vero.",
   },
   {
     id: "6",
-    title: "Stefano Magno",
-    speaker: "Chirurgo Senologo, Policlinico Univ. Gemelli di Roma ",
+    title: "Domenica Rosace",
+    speaker: "Studentessa di Astronomy and Astrophysics, fondatrice di STEMPower",
     time: "Speaker",
     speakerBio:
-      "Stefano Magno è un chirurgo senologo e Direttore dell’Unità Operativa Semplice di Terapie Integrate in Senologia presso la Breast Unit della Fondazione Policlinico Gemelli di Roma. È inoltre coordinatore scientifico del Master di I livello in “Terapie Integrate nelle patologie oncologiche femminili” e ricopre il ruolo di segretario del Centro di Ricerca e Formazione nelle terapie integrate nelle neoplasie mammarie presso l’Università Cattolica del Sacro Cuore. ",
+      "Laureata in Fisica, frequenta ora la laurea magistrale in Astronomy and Astrophysics alla Sapienza. Ha fondato STEMPower, progetto di divulgazione scientifica che porta esperimenti e laboratori nelle scuole. Nell’intervento “E se fosse proprio ciò che non torna a mostrarci la verità?” partendo dal trattare la materia oscura parla del valore del dubbio.",
   },
   {
     id: "7",
-    title: "Guido Chiefalo",
-    speaker:
-      "Designer, Art DIrector ℅ FAO e Professore di Brand Design, Sapienza Università di Roma ",
+    title: "Mara Ceccon",
+    speaker: "Psicologa, Neuroscienze Cognitive",
     time: "Speaker",
     speakerBio:
-      "Guido Chiefalo é un designer nato a Roma nel 1986, opera nel campo della comunicazione visiva e della brand strategy. Attualmente ricopre il ruolo di Art Director alla FAO (Nazioni Unite) ed insegna “Brand Design” alla Sapienza Università di Roma (DCVM). Ha lavorato tra Milano, Londra e Roma, collaborando con agenzie come INAREA, McCann, Slamp e Soda Studio. ",
+      "Psicologa laureata in Neuroscienze Cognitive, oggi studia il rapporto tra mente e corpo e il fenomeno dell’embodiment. Il suo intervento parte da Vitangelo Moscarda, personaggio del Pirandello che entra in crisi a causa del suo naso. Parlerà di come l’immagine che abbiamo di noi stessi è una ricostruzione del cervello e può essere influenzata da semplici illusioni percettive.",
   },
   {
     id: "8",
-    title: "Carolina Venosi",
-    speaker:
-      "Imprenditrice e Consulente, founder di Rome is More e Domenica Italiana ",
+    title: "Gianluca Podda",
+    speaker: "Terapista della neuro e psicomotricità infantile",
     time: "Speaker",
     speakerBio:
-      "Carolina Venosi è consulente per startup e imprenditrice, nata e cresciuta a Roma. Dopo dieci anni di lavoro in aziende e agenzie di comunicazione, ha fondato il brand Rome is More, nato sui social media nel 2018, che spiega in modo ironico e divertente il dialetto e la cultura romanesca e che oggi è una start-up in crescita con uno store fisico e un'agenzia creativa tutta al femminile. ",
+      "Alle spalle undici anni come terapista della neuro e psicomotricità infantile di bambini in difficoltà. Iscritto al corso in Scienze e tecniche psicologiche alla Sapienza. Il suo obiettivo è occuparsi di famiglie e delle dinamiche che le legano. Nel suo intervento parte dalla propria esperienza di “famiglia ricomposta”. La domanda chiave del suo discorso: “come chiamare chi si prende cura di bambini dei quali non è il genitore, quando la lingua non ha ancora una parola per farlo?”",
+  },
+  {
+    id: "9",
+    title: "Alavò",
+    speaker: "Cantante queer, performer e fotografa",
+    time: "Artist",
+    speakerBio:
+      "Lavora come cantante queer, performer e fotografa. Frequenta la laurea magistrale in Gender Studies alla Sapienza. Come performance porta “MalaFimmina”, nata dalla sua ricerca sulle melodie siciliane, che rielabora un monologo da “La donna che disse No” (Onirika del Sud Teatro). Sotto la veste nera del lutto si cela un abito luminoso e la “bona fimmina” della tradizione diventa una donna che rifiuta di farsi definire dagli altri.",
   },
 ];
 
@@ -204,6 +207,7 @@ const serpentoniDesktopBackgrounds = [
   require("./assets/serpentoni-desktop-purple-peach.png"),
 ] satisfies ImageSourcePropType[];
 const eventLogo = require("./assets/logo_white.png");
+const mobileScatterBackground = require("./assets/app-scatter.png");
 type LiveCaptionState = {
   current: string;
   previous: string | null;
@@ -218,10 +222,27 @@ function SectionHeader({
   title: string;
   subtitle: string;
 }) {
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= 768;
+
   return (
     <View style={styles.sectionHeader}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      <Text style={styles.sectionSubtitle}>{subtitle}</Text>
+      <Text
+        style={[
+          styles.sectionTitle,
+          !isDesktop && styles.sectionTitleMobile,
+        ]}
+      >
+        {title}
+      </Text>
+      <Text
+        style={[
+          styles.sectionSubtitle,
+          !isDesktop && styles.sectionSubtitleMobile,
+        ]}
+      >
+        {subtitle}
+      </Text>
     </View>
   );
 }
@@ -239,28 +260,27 @@ function PageLayout({
 }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 768;
-  const resolvedBackgroundSource =
-    isDesktop && desktopBackgroundSource
-      ? desktopBackgroundSource
-      : backgroundSource;
+  const resolvedBackgroundSource = mobileScatterBackground;
 
   return (
     <View style={styles.pageSurface}>
       <Image
         source={resolvedBackgroundSource}
-        resizeMode="cover"
+        resizeMode="repeat"
+        blurRadius={12}
         style={styles.pageBackgroundImage}
       />
-      <View style={styles.pageDimmer} />
+      <View style={styles.pageDimmerDark} />
       <SafeAreaView style={styles.screenSafeArea}>
         {showHeader ? (
-          <View style={styles.topBrandBar}>
+          <View
+            style={[
+              styles.topBrandBar,
+              !isDesktop && styles.topBrandBarMobile,
+            ]}
+          >
             <View style={styles.brandLockup}>
-              <Image
-                source={eventLogo}
-                resizeMode="contain"
-                style={styles.headerLogo}
-              />
+              <Text style={styles.mobileBrandText}>SapienzaU</Text>
             </View>
           </View>
         ) : null}
@@ -271,7 +291,7 @@ function PageLayout({
 }
 
 function LoadingScreen({ onReady }: { onReady: () => void }) {
-  const fullText = "Welcome to\nTEDxSapienzaU\n2026 !";
+  const fullText = "Welcome to\nSapienzaU\n Awards 2026!";
   const [displayText, setDisplayText] = useState("");
 
   useEffect(() => {
@@ -356,6 +376,7 @@ function TalksScreen({ onOpenLive }: { onOpenLive: (talk: Talk) => void }) {
               key={talk.id}
               style={[
                 styles.talkCard,
+                !isDesktop && styles.talkCardMobile,
                 talk.time === "starting now" && styles.talkCardNow,
                 isDesktop && styles.talkCardDesktop,
               ]}
@@ -369,7 +390,14 @@ function TalksScreen({ onOpenLive }: { onOpenLive: (talk: Talk) => void }) {
               >
                 {talk.title}
               </Text>
-              <Text style={styles.cardSpeaker}>{talk.speaker}</Text>
+              <Text
+                style={[
+                  styles.cardSpeaker,
+                  !isDesktop && styles.cardSpeakerMobile,
+                ]}
+              >
+                {talk.speaker}
+              </Text>
               {talk.time === "starting now" ? (
                 <Animated.View
                   style={[
@@ -418,6 +446,7 @@ function SponsorsScreen() {
               key={sponsor.name}
               style={[
                 styles.sponsorCard,
+                !isDesktop && styles.sponsorCardMobile,
                 isDesktop && styles.sponsorCardDesktop,
                 // Logica per fare Unicredit e Balduina più grandi!
                 sponsor.isLarge && {
@@ -454,6 +483,8 @@ function LiveTranscriptPanel({
   history: string[];
   colorAnim: Animated.Value;
 }) {
+  const { width } = useWindowDimensions();
+  const isMobile = width < 768;
   const scrollRef = useRef<ScrollView>(null);
   const isUserScrolling = useRef(false);
   const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -485,7 +516,12 @@ function LiveTranscriptPanel({
   };
 
   return (
-    <View style={styles.captionCard}>
+    <View
+      style={[
+        styles.captionCard,
+        isMobile && styles.captionCardMobile,
+      ]}
+    >
       <ScrollView
         ref={scrollRef}
         style={styles.transcriptScroll}
@@ -543,7 +579,10 @@ function TalkDetailScreen({
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <Pressable style={styles.backButton} onPress={onBack}>
+        <Pressable
+          style={[styles.backButton, !isDesktop && styles.backButtonMobile]}
+          onPress={onBack}
+        >
           <Ionicons name="arrow-back" size={16} color={brand.white} />
           <Text style={styles.backButtonText}>Back to guests</Text>
         </Pressable>
@@ -561,9 +600,23 @@ function TalkDetailScreen({
           </View>
         </View> */}
 
-        <View style={styles.detailCard}>
-          <Text style={styles.detailCardTitle}>Bio</Text>
-          <Text style={styles.detailCardText}>{talk.speakerBio}</Text>
+        <View style={[styles.detailCard, !isDesktop && styles.detailCardMobile]}>
+          <Text
+            style={[
+              styles.detailCardTitle,
+              !isDesktop && styles.detailCardTitleMobile,
+            ]}
+          >
+            Bio
+          </Text>
+          <Text
+            style={[
+              styles.detailCardText,
+              !isDesktop && styles.detailCardTextMobile,
+            ]}
+          >
+            {talk.speakerBio}
+          </Text>
         </View>
       </ScrollView>
     </PageLayout>
@@ -610,6 +663,7 @@ function LivePageScreen({
       <View
         style={[
           styles.liveContainer,
+          !isDesktop && styles.liveContainerMobile,
           isDesktop && styles.scrollContainerDesktopNarrow,
         ]}
       >
@@ -668,9 +722,10 @@ function LiquidGlassTabBar({
   interactive?: boolean;
 }) {
   const pair = tabColorPairs[activeTab];
+  const isDesktop = useWindowDimensions().width >= 768;
 
   return (
-    <View style={styles.tabBar}>
+    <View style={[styles.tabBar, !isDesktop && styles.tabBarMobile]}>
       {/* Bar glass inner border */}
       <View pointerEvents="none" style={styles.tabBarGlassBorder} />
       {/* Bar top shine reflection */}
@@ -686,7 +741,9 @@ function LiquidGlassTabBar({
             key={tab.key}
             style={[
               styles.tabButton,
+              !isDesktop && styles.tabButtonMobile,
               isActive && styles.tabButtonActive,
+              !isDesktop && isActive && styles.tabButtonActiveMobile,
             ]}
             {...(interactive && onTabPress ? { onPress: () => onTabPress(tab.key) } : {})}
           >
@@ -905,9 +962,12 @@ export default function App() {
     }
   }, [activeTab, view, isLoading]);
 
+
+  //sponsor tab hidden:
+
   const tabs: Array<{ key: TabKey; icon: keyof typeof Ionicons.glyphMap }> = [
     { key: "Guests", icon: "mic" },
-    { key: "Sponsors", icon: "ribbon" },
+    //{ key: "Sponsors", icon: "ribbon" },
     { key: "Live", icon: "radio" },
   ];
 
@@ -1185,6 +1245,111 @@ function startLiveConsumer(handlers: LiveConsumerHandlers): () => void {
 }
 
 const styles = StyleSheet.create({
+  // Mobile visual system based on the supplied SapienzaU mockup.
+  pageDimmerMobile: {
+    backgroundColor: "rgba(0,0,0,0)",
+  },
+  topBrandBarMobile: {
+    minHeight: 76,
+    backgroundColor: "rgba(0,0,0,0.72)",
+    borderBottomColor: "rgba(255,255,255,0.12)",
+    paddingTop: 16,
+    paddingBottom: 10,
+  },
+  mobileBrandText: {
+    color: "#ffffff",
+    fontSize: 24,
+    fontWeight: "800",
+    textAlign: "center",
+    letterSpacing: -0.3,
+  },
+  sectionTitleMobile: {
+    fontSize: 44,
+    lineHeight: 48,
+    letterSpacing: -0.8,
+  },
+  sectionSubtitleMobile: {
+    maxWidth: "100%",
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 8,
+    marginBottom: 18,
+  },
+  talkCardMobile: {
+    borderRadius: 20,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
+    padding: 14,
+    minHeight: 148,
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 5 },
+  },
+  cardSpeakerMobile: {
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  backButtonMobile: {
+    backgroundColor: "rgba(0,0,0,0.68)",
+    borderColor: "rgba(255,255,255,0.28)",
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    marginBottom: 24,
+  },
+  detailCardMobile: {
+    borderRadius: 24,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
+    padding: 18,
+  },
+  detailCardTitleMobile: {
+    fontSize: 22,
+    marginTop: 0,
+    marginBottom: 12,
+  },
+  detailCardTextMobile: {
+    fontSize: 15,
+    lineHeight: 26,
+    fontWeight: "600",
+  },
+  captionCardMobile: {
+    borderRadius: 24,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
+    padding: 18,
+  },
+  liveContainerMobile: {
+    paddingHorizontal: 20,
+    paddingTop: 22,
+    paddingBottom: 112,
+  },
+  sponsorCardMobile: {
+    borderRadius: 20,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
+  },
+  tabBarMobile: {
+    minHeight: 82,
+    marginHorizontal: 18,
+    marginBottom: 12,
+    borderRadius: 28,
+    borderColor: "rgba(255,255,255,0.14)",
+    backgroundColor: "rgba(0,0,0,0.88)",
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    shadowOpacity: 0.28,
+    shadowRadius: 18,
+  },
+  tabButtonMobile: {
+    minWidth: 96,
+    minHeight: 60,
+    borderRadius: 22,
+    paddingHorizontal: 12,
+  },
+  tabButtonActiveMobile: {
+    paddingHorizontal: 24,
+  },
+
   appRoot: {
     flex: 1,
     backgroundColor: "#202020",
@@ -1212,15 +1377,23 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
+  pageDimmerDark: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0, 0, 0, 0.55)",
+  },
   pageDimmer: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.34)",
+    backgroundColor: "rgba(0,0,0,0)",
+  },
+  pageDimmerTransparent: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0,0,0,0)",
   },
   screenSafeArea: { flex: 1 },
   topBrandBar: {
-    minHeight: 58,
-    backgroundColor: "rgba(255,255,255,0.16)",
-    borderBottomColor: "rgba(255,255,255,0.14)",
+    minHeight: 76,
+    backgroundColor: "rgba(0,0,0,0.72)",
+    borderBottomColor: "rgba(255,255,255,0.12)",
     borderBottomWidth: 1,
     flexDirection: "row",
     alignItems: "center",
@@ -1323,10 +1496,10 @@ const styles = StyleSheet.create({
   talkCard: {
     width: "47%",
     minHeight: 142,
-    borderRadius: 18,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.36)",
-    backgroundColor: "rgba(255,255,255,0.18)",
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
     padding: 12,
     shadowColor: "#000",
     shadowOpacity: 0.28,
@@ -1343,6 +1516,9 @@ const styles = StyleSheet.create({
     width: "31.5%",
     minHeight: 176,
     padding: 18,
+    borderRadius: 20,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
   },
   cardColorBlock: {
     position: "absolute",
@@ -1413,8 +1589,8 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.36)",
-    backgroundColor: "rgba(255,255,255,0.16)",
+    borderColor: "rgba(255,255,255,0.28)",
+    backgroundColor: "rgba(0,0,0,0.68)",
     paddingHorizontal: 14,
     paddingVertical: 8,
     flexDirection: "row",
@@ -1450,12 +1626,12 @@ const styles = StyleSheet.create({
   },
   liveText: { color: "#ffffff", fontSize: 20, fontWeight: "700" },
   captionCard: {
-    borderRadius: 22,
+    borderRadius: 24,
     width: "100%",
     alignSelf: "center",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.38)",
-    backgroundColor: "rgba(255,255,255,0.22)",
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
     padding: 16,
     flex: 1,
     overflow: "hidden",
@@ -1487,10 +1663,10 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   detailCard: {
-    borderRadius: 22,
+    borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.38)",
-    backgroundColor: "rgba(255,255,255,0.22)",
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
     padding: 20,
   },
   detailCardTitle: {
@@ -1538,10 +1714,10 @@ const styles = StyleSheet.create({
   sponsorCard: {
     width: "47%",
     height: 100,
-    borderRadius: 18,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.36)",
-    backgroundColor: brand.white,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(4,4,7,0.82)",
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
@@ -1562,8 +1738,8 @@ const styles = StyleSheet.create({
   tabBar: {
     overflow: "hidden" as const,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "rgba(0,0,0,0.35)",
+    borderColor: "rgba(255,255,255,0.14)",
+    backgroundColor: "rgba(0,0,0,0.88)",
     // @ts-ignore — web-only backdropFilter
     backdropFilter: "blur(24px)",
     WebkitBackdropFilter: "blur(24px)",
