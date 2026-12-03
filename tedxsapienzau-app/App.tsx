@@ -74,14 +74,6 @@ const talks: Talk[] = [
       "Studia Fisica alla Sapienza ed è parte della Scuola Superiore di Studi Avanzati. Si occupa di teoria dell’informazione quantistica, il suo intervento “La libertà della contraddizione” parte da una realizzazione: si impara qualcosa proprio quando il mondo smentisce ciò che prendevamo per vero.",
   },
   {
-    id: "6",
-    title: "Domenica Rosace",
-    speaker: "Studentessa di Astronomy and Astrophysics, fondatrice di STEMPower",
-    time: "Speaker",
-    speakerBio:
-      "Laureata in Fisica, frequenta ora la laurea magistrale in Astronomy and Astrophysics alla Sapienza. Ha fondato STEMPower, progetto di divulgazione scientifica che porta esperimenti e laboratori nelle scuole. Nell’intervento “E se fosse proprio ciò che non torna a mostrarci la verità?” partendo dal trattare la materia oscura parla del valore del dubbio.",
-  },
-  {
     id: "7",
     title: "Mara Ceccon",
     speaker: "Psicologa, Neuroscienze Cognitive",
